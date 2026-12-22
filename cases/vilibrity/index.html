@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vilibrity — кейс для портфолио</title>
+<meta name="description" content="Vilibrity — аниме-платформа полного цикла: каталог, плеер, совместный просмотр, рекомендации, игры и экономика. Запущена solo от идеи до продакшена.">
+<style>
+  :root{
+    --bg:#08050f;
+    --bg-2:#0d0819;
+    --surface:#130c24;
+    --card:rgba(255,255,255,.035);
+    --card-hover:rgba(255,255,255,.06);
+    --line:rgba(255,255,255,.09);
+    --accent:#a970ff;
+    --accent-2:#6be3ff;
+    --accent-3:#ff7ad9;
+    --text:#f5f0ff;
+    --muted:#a79ac4;
+    --dim:#7c7099;
+    --ok:#7ef0b0;
+    --radius:22px;
+    --max:1160px;
+    --font:"Inter","Manrope","Segoe UI",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font);
+    background:
+      radial-gradient(1100px 700px at 78% -8%, rgba(169,112,255,.22), transparent 60%),
+      radial-gradient(900px 600px at -8% 22%, rgba(107,227,255,.09), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  ::selection{background:rgba(169,112,255,.45)}
+
+  .wrap{width:min(var(--max),calc(100% - 40px));margin:0 auto}
+  .section{padding:96px 0}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--accent)}
+  h2{font-size:clamp(28px,4vw,44px);line-height:1.15;letter-spacing:-.02em;margin:14px 0 16px;font-weight:800}
+  h3{font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+  p.lead{color:var(--muted);font-size:clamp(16px,1.5vw,18px);max-width:70ch}
+  code{
+    font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;
+    font-size:.88em;padding:2px 6px;border-radius:6px;
+    background:rgba(169,112,255,.14);color:#dcc9ff;
+  }
+  .accent-text{
+    background:linear-gradient(100deg,var(--accent),var(--accent-3) 55%,var(--accent-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+
+  /* ── Nav ── */
+  nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    background:rgba(8,5,15,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+  .brand img{width:30px;height:30px;border-radius:9px}
+  .nav-links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{
+    font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;
+    background:linear-gradient(120deg,var(--accent),#7c4dff);
+    box-shadow:0 8px 26px rgba(140,80,255,.35);
+    transition:transform .2s,box-shadow .2s;
+  }
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 12px 32px rgba(140,80,255,.5)}
+
+  /* ── Hero ── */
+  .hero{padding:80px 0 56px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:7px 14px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);font-size:12px;font-weight:700;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  }
+  .badge i{width:7px;height:7px;border-radius:50%;background:#6be3ff;box-shadow:0 0 12px #6be3ff}
+  .hero h1{
+    font-size:clamp(54px,9vw,104px);line-height:.94;letter-spacing:-.045em;
+    font-weight:900;margin:22px 0 18px;
+  }
+  .hero .tagline{font-size:clamp(18px,2.1vw,24px);color:var(--muted);max-width:56ch;line-height:1.45}
+  .hero .tagline strong{color:var(--text);font-weight:600}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 30px}
+  .pill{
+    font-size:13px;font-weight:600;color:var(--muted);
+    padding:7px 13px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(255,255,255,.025);
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:14px;
+    font-weight:700;font-size:15px;transition:transform .2s,background .2s,border-color .2s;
+  }
+  .btn-primary{
+    background:linear-gradient(120deg,#a970ff,#7a45ff);
+    box-shadow:0 14px 38px rgba(145,90,255,.38);
+  }
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text)}
+  .btn-ghost:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2)}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:560px}
+  .stat{padding:16px 0 0;border-top:1px solid var(--line)}
+  .stat b{display:block;font-size:clamp(22px,2.8vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+  .stat span{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+
+  /* phone collages */
+  .phones{position:relative;height:600px;display:flex;justify-content:center;align-items:center}
+  .phones::before{
+    content:"";position:absolute;inset:8% 4%;border-radius:50%;
+    background:radial-gradient(circle,rgba(169,112,255,.32),transparent 64%);
+    filter:blur(40px);
+  }
+  .phone{
+    position:absolute;border-radius:30px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 6px rgba(15,10,28,.9);
+    background:#0b0616;
+  }
+  .phone img{width:100%;height:100%;object-fit:cover}
+  .phone.p-main{width:238px;height:516px;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-1.5deg);animation:float 7s ease-in-out infinite}
+  .phone.p-left{width:192px;height:416px;z-index:2;left:4%;top:15%;transform:rotate(-7deg);opacity:.92;animation:float 8s ease-in-out infinite .8s}
+  .phone.p-right{width:192px;height:416px;z-index:2;right:4%;top:19%;transform:rotate(6deg);opacity:.92;animation:float 9s ease-in-out infinite 1.6s}
+  @keyframes float{0%,100%{margin-top:0}50%{margin-top:-14px}}
+
+  /* ── Stats band ── */
+  .band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.015)}
+  .band-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:34px 0}
+  .band-item b{font-size:clamp(20px,2.4vw,26px);font-weight:800;letter-spacing:-.02em;display:block;line-height:1.2;margin-bottom:4px}
+  .band-item span{font-size:13.5px;color:var(--muted)}
+
+  /* ── Cards / grids ── */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;transition:background .25s,border-color .25s,transform .25s;
+  }
+  .card:hover{background:var(--card-hover);border-color:rgba(169,112,255,.35)}
+  .card .icon{
+    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    background:rgba(169,112,255,.14);border:1px solid rgba(169,112,255,.25);
+    margin-bottom:18px;font-size:20px;
+  }
+  .card p{color:var(--muted);font-size:15px;margin-top:10px}
+  .card ul{color:var(--muted);font-size:15px;margin:12px 0 0 18px;display:grid;gap:6px}
+
+  /* ── Screens ── */
+  .screens{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+  .screen{
+    border-radius:24px;border:1px solid var(--line);background:var(--surface);
+    padding:12px;transition:transform .3s,border-color .3s;
+  }
+  .screen:hover{transform:translateY(-6px);border-color:rgba(169,112,255,.4)}
+  .screen .shot{border-radius:16px;overflow:hidden;aspect-ratio:9/17;background:#0b0616}
+  .screen .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .screen .cap{padding:14px 8px 6px}
+  .screen .cap b{display:block;font-size:14px}
+  .screen .cap span{font-size:12px;color:var(--dim)}
+
+  /* ── Architecture ── */
+  .arch{
+    margin-top:38px;padding:30px;border-radius:var(--radius);
+    border:1px solid var(--line);
+    background:
+      linear-gradient(180deg,rgba(169,112,255,.07),rgba(255,255,255,.015)),
+      var(--surface);
+  }
+  .arch-row{display:flex;gap:14px;align-items:stretch;justify-content:center;flex-wrap:wrap}
+  .node{
+    flex:1;min-width:190px;max-width:280px;padding:18px;border-radius:16px;
+    background:rgba(8,5,15,.72);border:1px solid var(--line);
+  }
+  .node b{display:block;font-size:14px;margin-bottom:4px}
+  .node span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block}
+  .node.hl{border-color:rgba(169,112,255,.42);box-shadow:0 0 40px rgba(169,112,255,.12) inset}
+  .arch-arrow{display:grid;place-items:center;color:var(--dim);font-size:20px;padding:4px 0}
+  .arch-note{color:var(--muted);font-size:14.5px;margin-top:24px;padding-top:20px;border-top:1px dashed var(--line)}
+
+  /* ── Decisions: Problem → Solution → Result ── */
+  .decisions{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:38px}
+  .decision{
+    position:relative;padding:28px;border-radius:var(--radius);
+    border:1px solid var(--line);background:var(--card);
+    transition:background .25s,border-color .25s;
+    display:flex;flex-direction:column;
+  }
+  .decision:hover{background:var(--card-hover);border-color:rgba(169,112,255,.35)}
+  .decision .num{
+    position:absolute;top:22px;right:24px;font-size:13px;font-weight:800;
+    color:var(--dim);letter-spacing:.1em;
+  }
+  .decision .tag{
+    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent-2);margin-bottom:12px;
+  }
+  .decision h3{margin-bottom:18px;padding-right:34px}
+  .psr{display:grid;gap:12px;font-size:14.5px}
+  .psr-row{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:start}
+  .psr-label{
+    font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    padding:4px 0;line-height:1.5;
+  }
+  .psr-label.p{color:#ff9b9b}
+  .psr-label.s{color:#9bc7ff}
+  .psr-label.r{color:var(--ok)}
+  .psr-text{color:var(--muted)}
+  .psr-text b{color:var(--text);font-weight:600}
+  .psr-text ul{margin:6px 0 0 16px;display:grid;gap:4px}
+  .callout{
+    margin-top:auto;padding:12px 14px;border-radius:12px;
+    background:rgba(169,112,255,.08);border:1px solid rgba(169,112,255,.2);
+    font-size:13.5px;color:#d9cbff;
+  }
+  .decision .psr{margin-bottom:16px}
+  .callout b{color:#fff}
+
+  /* ── Honest status ── */
+  .status{
+    margin-top:38px;padding:34px;border-radius:var(--radius);
+    border:1px solid rgba(107,227,255,.28);
+    background:
+      radial-gradient(600px 300px at 100% 0%, rgba(107,227,255,.1), transparent 70%),
+      rgba(255,255,255,.03);
+  }
+  .status-top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .status-dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 14px var(--ok)}
+  .status-top b{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ok)}
+  .status p{color:var(--muted);font-size:16px;max-width:82ch}
+  .status p + p{margin-top:12px}
+  .status p strong{color:var(--text);font-weight:600}
+  .status-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+  .status-fact{padding:16px;border-radius:14px;border:1px solid var(--line);background:rgba(8,5,15,.5)}
+  .status-fact b{display:block;font-size:14px;margin-bottom:4px}
+  .status-fact span{font-size:13px;color:var(--muted)}
+
+  /* ── Feature tiles ── */
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}
+  .tile{
+    padding:22px;border-radius:18px;border:1px solid var(--line);
+    background:rgba(255,255,255,.025);transition:border-color .25s,transform .25s;
+  }
+  .tile:hover{border-color:rgba(107,227,255,.35);transform:translateY(-3px)}
+  .tile h3{font-size:16px;margin-bottom:6px}
+  .tile p{font-size:13.5px;color:var(--muted)}
+
+  /* ── Stack ── */
+  .stack{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+  .stack-col{padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+  .stack-col h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  .stack-col ul{list-style:none;display:grid;gap:8px;font-size:14px;color:var(--muted)}
+  .under-hood{
+    margin-top:20px;font-size:13.5px;color:var(--dim);
+    padding:14px 18px;border-radius:14px;border:1px dashed var(--line);
+  }
+  .under-hood b{color:var(--muted)}
+
+  /* ── Results / proof ── */
+  .proof{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:36px}
+  .proof-card{padding:26px;border-radius:var(--radius);border:1px solid var(--line);background:var(--card)}
+  .proof-card h3{margin-bottom:8px;display:flex;gap:10px;align-items:baseline}
+  .proof-card h3 em{font-style:normal;color:var(--accent);font-size:13px;font-weight:800}
+  .proof-card p{color:var(--muted);font-size:14.5px}
+
+  /* ── Services / CTA ── */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+  .service{
+    padding:24px;border-radius:18px;border:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(169,112,255,.07),rgba(255,255,255,.02));
+    transition:transform .25s,border-color .25s;
+  }
+  .service:hover{transform:translateY(-4px);border-color:rgba(169,112,255,.4)}
+  .service .icon{font-size:22px;margin-bottom:12px;display:block}
+  .service h3{font-size:16px;margin-bottom:6px}
+  .service p{font-size:13.5px;color:var(--muted)}
+  .cta{
+    margin-top:28px;padding:32px;border-radius:var(--radius);
+    border:1px solid rgba(169,112,255,.35);
+    background:
+      radial-gradient(700px 300px at 0% 0%, rgba(169,112,255,.22), transparent 65%),
+      rgba(255,255,255,.03);
+    display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+  }
+  .cta h3{font-size:clamp(20px,2.5vw,26px);margin-bottom:6px}
+  .cta p{color:var(--muted);font-size:15px;max-width:60ch}
+  .cta-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+  footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--dim);font-size:13.5px}
+  .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  .foot-in a{color:var(--muted)}
+  .foot-in a:hover{color:var(--text)}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .phones{height:520px;max-width:560px;margin:0 auto}
+    .screens{grid-template-columns:repeat(2,1fr)}
+    .tiles,.services{grid-template-columns:repeat(2,1fr)}
+    .stack{grid-template-columns:repeat(2,1fr)}
+    .proof{grid-template-columns:1fr}
+    .nav-links{display:none}
+  }
+  @media (max-width:720px){
+    .section{padding:68px 0}
+    .two-col,.decisions{grid-template-columns:1fr}
+    .band-grid{grid-template-columns:repeat(2,1fr)}
+    .hero-stats{grid-template-columns:repeat(2,1fr)}
+    .status-facts{grid-template-columns:1fr}
+    .phones{height:430px}
+    .phone.p-main{width:180px;height:390px}
+    .phone.p-left,.phone.p-right{width:142px;height:308px}
+    .tiles,.stack,.services{grid-template-columns:1fr}
+    .arch{padding:20px}
+    .psr-row{grid-template-columns:1fr;gap:2px}
+    .status{padding:24px}
+    .cta{padding:24px}
+  }
+  @media (max-width:480px){
+    .screens{grid-template-columns:1fr}
+    .screens .screen:nth-child(n+3){display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+  @media print{
+    body{background:#fff;color:#111}
+    nav,.phones,.hero-actions,.cta-actions{display:none}
+    .card,.decision,.tile,.stack-col,.arch,.screen,.service,.proof-card,.status{border-color:#ddd;background:#fff}
+    p,.card p,.decision p,.tile p,.service p,li,.psr-text,.proof-card p,.status p{color:#333}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><img src="assets/logo.webp" alt="Vilibrity">Vilibrity</a>
+    <div class="nav-links">
+      <a href="../../" style="color:var(--accent)">← Все кейсы</a>
+      <a href="#task">Задача</a>
+      <a href="#screens">Интерфейс</a>
+      <a href="#architecture">Архитектура</a>
+      <a href="#decisions">Решения</a>
+      <a href="#status">Статус</a>
+      <a href="#services">Для вас</a>
+    </div>
+    <a class="nav-cta" href="https://vilibrity.ru" target="_blank" rel="noopener">Открыть сайт ↗</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><i></i>Portfolio case · 2026</span>
+      <h1>Vilib<span class="accent-text">rity</span></h1>
+      <p class="tagline"><strong>Каталог, плеер, совместный просмотр, рекомендации, игры, магазин и подписка</strong> — в одном продукте, который я спроектировал, собрал и вывел в продакшен в одиночку.</p>
+      <div class="hero-meta">
+        <span class="pill">Product Engineer · Full-stack</span>
+        <span class="pill">React 19 + TypeScript</span>
+        <span class="pill">FastAPI + PostgreSQL</span>
+        <span class="pill">WebSocket / HLS</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://vilibrity.ru" target="_blank" rel="noopener">vilibrity.ru ↗</a>
+        <a class="btn btn-ghost" href="CASE_STUDY.md">Полный кейс в Markdown</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>0 → 1</b><span>запуск solo</span></div>
+        <div class="stat"><b>24/7</b><span>в продакшене</span></div>
+        <div class="stat"><b>1 VPS</b><span>вся инфра</span></div>
+        <div class="stat"><b>6</b><span>модулей продукта</span></div>
+      </div>
+    </div>
+    <div class="phones" aria-label="Скриншоты интерфейса Vilibrity">
+      <div class="phone p-left"><img src="assets/rooms.webp" alt="Совместные комнаты"></div>
+      <div class="phone p-main"><img src="assets/home.webp" alt="Главная страница"></div>
+      <div class="phone p-right"><img src="assets/viliwave.webp" alt="ViliWave — игра на опенингах"></div>
+    </div>
+  </div>
+</header>
+
+<div class="band">
+  <div class="wrap band-grid">
+    <div class="band-item"><b>Каталог + плеер + комнаты</b><span>в одном продукте, а не набор разрозненных страниц</span></div>
+    <div class="band-item"><b>Один разработчик</b><span>продукт, дизайн, бэкенд, данные и инфраструктура</span></div>
+    <div class="band-item"><b>Живой продакшен</b><span>обновления без простоя и без поломки API</span></div>
+    <div class="band-item"><b>Автоматизация</b><span>наполнение каталога, поддержка и промо-конвейер</span></div>
+  </div>
+</div>
+
+<section class="section" id="task">
+  <div class="wrap reveal">
+    <span class="eyebrow">Задача</span>
+    <h2>Не просто каталог,<br>а продукт с причинами возвращаться</h2>
+    <p class="lead">У типичных аниме-сайтов есть каталог и плеер — и всё. Личные данные размазаны, совместный просмотр рассинхронизирован, а вокруг просмотра нет социального и игрового слоя. Vilibrity собирает это в одну экосистему — и всё это работает на одном сервере.</p>
+    <div class="two-col">
+      <div class="card">
+        <div class="icon">🎯</div>
+        <h3>Проблема</h3>
+        <p>Пользователю нужен один сервис, где можно смотреть, собирать своё, смотреть вместе с друзьями и возвращаться за игрой и прогрессом:</p>
+        <ul>
+          <li>есть контент, но нет личного смысла и истории;</li>
+          <li>совместный просмотр рассинхронизируется;</li>
+          <li>нет причин вернуться между выходами серий;</li>
+          <li>бизнесу — сложно совместить подписку, косметику и поддержку.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="icon">🛠️</div>
+        <h3>Что я сделал</h3>
+        <p>Полный цикл в одиночку — от идеи до эксплуатации:</p>
+        <ul>
+          <li><b>продукт:</b> сценарии, экономика наград, правила ивентов;</li>
+          <li><b>интерфейс:</b> UI-кит, адаптив, анимации, HLS-плеер;</li>
+          <li><b>бэкенд:</b> API, две БД, WebSocket-комнаты, фоновые задачи;</li>
+          <li><b>данные:</b> контент-пайплайн и медиа-хранилище;</li>
+          <li><b>инфраструктура:</b> Docker, Nginx, systemd, деплой-регламент;</li>
+          <li><b>рост и поддержка:</b> Telegram-бот, рефералы, промо-клипы.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="screens" style="padding-top:20px">
+  <div class="wrap reveal">
+    <span class="eyebrow">Интерфейс</span>
+    <h2>Тёмная тема, адаптив<br>и собственный визуальный язык</h2>
+    <p class="lead">Мобильный first: каталог с фильтрами, страница аниме, плеер, комнаты, профиль, магазин, рейтинги и админка — всё в единой стилистике.</p>
+    <div class="screens">
+      <figure class="screen">
+        <div class="shot"><img src="assets/home.webp" alt="Главная страница Vilibrity"></div>
+        <figcaption class="cap"><b>Главная</b><span>Hero-баннер, подборки, категории</span></figcaption>
+      </figure>
+      <figure class="screen">
+        <div class="shot"><img src="assets/anime.webp" alt="Страница аниме"></div>
+        <figcaption class="cap"><b>Карточка аниме</b><span>Рейтинг, озвучки, эпизоды</span></figcaption>
+      </figure>
+      <figure class="screen">
+        <div class="shot"><img src="assets/rooms.webp" alt="Комнаты совместного просмотра"></div>
+        <figcaption class="cap"><b>Комнаты</b><span>Совместный просмотр с друзьями</span></figcaption>
+      </figure>
+      <figure class="screen">
+        <div class="shot"><img src="assets/viliwave.webp" alt="Игра ViliWave"></div>
+        <figcaption class="cap"><b>ViliWave</b><span>Угадай опенинг: соло, дуэли, рейтинг</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="architecture" style="padding-top:20px">
+  <div class="wrap reveal">
+    <span class="eyebrow">Архитектура</span>
+    <h2>Две базы, один воркер<br>и изолированный конвейер данных</h2>
+    <div class="arch">
+      <div class="arch-row">
+        <div class="node hl">
+          <b>React 19 + TypeScript</b>
+          <span>Vite 8 · React Router 7 · hls.js · Framer Motion</span>
+        </div>
+      </div>
+      <div class="arch-arrow">↓ HTTPS / WSS</div>
+      <div class="arch-row">
+        <div class="node hl">
+          <b>Nginx</b>
+          <span>Rate limiting по зонам · security-заголовки · статика · прокси API</span>
+        </div>
+      </div>
+      <div class="arch-arrow">↓</div>
+      <div class="arch-row">
+        <div class="node">
+          <b>FastAPI</b>
+          <span>REST API, JWT в HttpOnly cookie, планировщик, страховочные миграции</span>
+        </div>
+        <div class="node">
+          <b>WebSocket Rooms</b>
+          <span>Live-позиция плеера, grace-период, чат, роли, модерация</span>
+        </div>
+      </div>
+      <div class="arch-arrow">↓</div>
+      <div class="arch-row">
+        <div class="node">
+          <b>PostgreSQL · users</b>
+          <span>Профили, баланс, коллекции, комнаты, игры, магазин, поддержка</span>
+        </div>
+        <div class="node">
+          <b>PostgreSQL · anime</b>
+          <span>Тайтлы, жанры, эпизоды, озвучки, отдельные 18+ таблицы</span>
+        </div>
+        <div class="node hl">
+          <b>Collector v4</b>
+          <span>Shikimori → Kodik → AniList → AnimeThemes → медиа на диске</span>
+        </div>
+      </div>
+      <p class="arch-note"><b>Почему две БД:</b> пользовательские данные и тяжёлый каталог обновляются с разной частотой. Разделение даёт независимые миграции, предсказуемые блокировки и отдельный деплой коллектора.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="decisions" style="padding-top:20px">
+  <div class="wrap reveal">
+    <span class="eyebrow">Ключевые решения</span>
+    <h2>Проблема → Решение → Результат:<br>шесть задач продукта</h2>
+    <p class="lead">Каждый блок — не техническая заметка, а ответ на конкретную продуктовую или инженерную проблему и то, что изменилось после решения.</p>
+    <div class="decisions">
+      <article class="decision">
+        <span class="num">01</span>
+        <span class="tag">Realtime</span>
+        <h3>Совместный просмотр не рассинхронизируется</h3>
+        <div class="psr">
+          <div class="psr-row">
+            <span class="psr-label p">Проблема</span>
+            <span class="psr-text">Несколько зрителей должны видеть одну позицию, а случайный обрыв связи или рефреш — не выкидывать из комнаты и не сбивать синхронизацию.</span>
+          </div>
+          <div class="psr-row">
+            <span class="psr-label s">Решение</span>
+            <span class="psr-text">Храню только команды (<code>play</code>, <code>pause</code>, <code>seek</code>), а позицию вычисляю формулой от <code>server_time</code> с компенсацией задержки на клиенте. При обрыве — <b>grace-период 20 секунд</b>.</span>
+          </div>
+          <div class="psr-row">
+            <span class="psr-label r">Результат</span>
+            <span class="psr-text">Комната переживает кратковременный обрыв без потери позиции, новый зритель подключается в нужную секунду, при долгом отсутствии участник корректно выходит и получает актуальное состояние.</span>
+          </div>
+        </div>
+        <div class="callout"><b>Осознанный компромисс:</b> состояние комнат живёт в памяти, поэтому в продакшене один воркер. Это снизило стоимость инфраструктуры; путь к масштабированию — Redis Pub/Sub + sticky sessions.</div>
+      </article>
+
+      <article class="decision">
+        <span class="num">02</span>
+        <span class="tag">Контент</span>
+        <h3>Каталог наполняется сам и не съедает диск</h3>
+        <div class="psr">
+          <div class="psr-row">
+            <span class="psr-label p">Проблема</span>
+            <span class="psr-text">Ручное наполнение каталога дорого, а бесконтрольная закачка постеров, кадров и опенингов быстро забивает сервер на 150 ГБ.</span>
+          </div>
+          <div class="psr-row">
+            <span class="psr-label s">Решение</span>
+            <span class="psr-text">Автосбор <b>Shikimori → Kodik → AniList → AnimeThemes</b>. Тайтл попадает в каталог только при наличии озвучек (исключение — анонсы). Медиа — в единое хранилище по ID. Режимы <code>full / update / media-only / smart</code>, лимиты по объёму и приоритет обновлений.</span>
+          </div>
+          <div class="psr-row">
+            <span class="psr-label r">Результат</span>
+            <span class="psr-text">Каталог пополняется без ручного труда, диск остаётся под контролем, а прерванный сбор продолжается с места остановки без дублей.</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="decision">
+        <span class="num">03</span>
+        <span class="tag">Персонализация</span>
+        <h3>Рекомендации без внешнего ML-сервиса</h3>
+        <div class="psr">
+          <div class="psr-row">
+            <span class="psr-label p">Проблема</span>
+            <span class="psr-text">Нужны персональные подборки, которые работают с первых действий пользователя и не требуют отдельного ML-сервиса и бюджета.</span>
+          </div>
+          <div class="psr-row">
+            <span class="psr-label s">Решение</span>
+            <span class="psr-text">Профиль вкусов из коллекции, накопленных секунд просмотра и оценок. Раскладка по жанрам, студиям, годам и форматам, <b>затухание интереса за 90 дней</b>, порог готовности — 5 сигналов, версионирование алгоритма.</span>
+          </div>
+          <div class="psr-row">
+            <span class="psr-label r">Результат</span>
+            <span class="psr-text">Подборки объяснимы и обновляются автоматически, а формулу можно менять без миграции данных и без потери истории предпочтений.</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="decision">
+        <span class="num">04</span>
+        <span class="tag">Удержание</span>
+        <h3>ViliWave: повод вернуться между сериями</h3>
+        <div class="psr">
+          <div class="psr-row">
+            <span class="psr-label p">Проблема</span>
+            <span class="psr-text">Между выходами серий пользователю нечего делать на сайте, и он уходит к конкурентам.</span>
+          </div>
+          <div class="psr-row">
+            <span class="psr-label s">Решение</span>
+            <span class="psr-text">Игра «угадай опенинг»: соло, плейлисты, «игра дня» и <b>дуэли 1 на 1</b> с матчмейкингом, раундами по 15 секунд, ELO-рейтингом и ботом Угольком. Плюс 15 пасхалок и 3 одноразовых ивента с косметическими наградами.</span>
+          </div>
+          <div class="psr-row">
+            <span class="psr-label r">Результат</span>
+            <span class="psr-text">У продукта появился игровой слой с рейтингом и коллекционными наградами, который не ломает экономику: за секреты дают только косметику.</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="decision">
+        <span class="num">05</span>
+        <span class="tag">Экономика</span>
+        <h3>Подписка и магазин без «потерянных» балансов</h3>
+        <div class="psr">
+          <div class="psr-row">
+            <span class="psr-label p">Проблема</span>
+            <span class="psr-text">Платежи, бонусы, ежедневные награды и покупки легко приводят к расхождениям баланса и дублирующимся начислениям.</span>
+          </div>
+          <div class="psr-row">
+            <span class="psr-label s">Решение</span>
+            <span class="psr-text">Двойная запись: баланс + журнал транзакций, идемпотентные операции. Подписка ViliPrime с ежедневными наградами по расписанию, магазин косметики, оплата через Platega с фискализацией, реферальная и партнёрская программы.</span>
+          </div>
+          <div class="psr-row">
+            <span class="psr-label r">Результат</span>
+            <span class="psr-text">Каждое начисление и списание воспроизводимо и проверяемо, а подписка и магазин работают автономно без ручного вмешательства.</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="decision">
+        <span class="num">06</span>
+        <span class="tag">Надёжность</span>
+        <h3>Обновления и поддержка не роняют продукт</h3>
+        <div class="psr">
+          <div class="psr-row">
+            <span class="psr-label p">Проблема</span>
+            <span class="psr-text">Продукт в продакшене должен переживать обновления схемы БД, ботов и сканеров, а обращения пользователей — не теряться между сайтом и Telegram.</span>
+          </div>
+          <div class="psr-row">
+            <span class="psr-label s">Решение</span>
+            <span class="psr-text">Rate limiting и security-заголовки в Nginx, JWT в HttpOnly cookie, <b>страховочные миграции при старте</b>, возрастной гейт, регламент деплоя. Telegram-бот поддержки и веб-форма сведены в одну ленту тикетов в админке.</span>
+          </div>
+          <div class="psr-row">
+            <span class="psr-label r">Результат</span>
+            <span class="psr-text">Обновление схемы не роняет API, боты не кладут сервис, а обращения из бота и с сайта обрабатываются в одном месте.</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap reveal">
+    <span class="eyebrow">Экосистема</span>
+    <h2>Что окружает просмотр</h2>
+    <div class="tiles">
+      <div class="tile"><h3>Коллекции и прогресс</h3><p>Статусы, оценки, история, «продолжить просмотр», персональные подборки по вектору вкусов.</p></div>
+      <div class="tile"><h3>Социальность</h3><p>Друзья и заявки, онлайн-статусы, комментарии, рейтинги, профили с рамками и фонами.</p></div>
+      <div class="tile"><h3>Геймификация</h3><p>Уровни и ранги, ежедневные награды, ViliPrime, пасхалки Vili и Уголька, ивенты.</p></div>
+      <div class="tile"><h3>Контент</h3><p>Автосбор из Shikimori, Kodik, AniList и AnimeThemes; постеры, баннеры, кадры и локальные опенинги.</p></div>
+      <div class="tile"><h3>Поддержка</h3><p>Тикеты из Telegram-бота и веб-формы в единой ленте админ-панели с вложениями и событиями.</p></div>
+      <div class="tile"><h3>Рост</h3><p>Реферальная и партнёрская программы, аналитика посещений, генератор вертикальных промо-клипов.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="status" style="padding-top:20px">
+  <div class="wrap reveal">
+    <span class="eyebrow">Честно о статусе</span>
+    <h2>Что это за проект<br>и в какой он стадии</h2>
+    <div class="status">
+      <div class="status-top"><span class="status-dot"></span><b>Продукт запущен и работает</b></div>
+      <p><strong>Vilibrity — мой собственный продукт, запущенный solo.</strong> Он работает в продакшене: каталог, плеер, комнаты, игры, магазин, подписка и админка доступны на <a href="https://vilibrity.ru" target="_blank" rel="noopener" style="color:#dcc9ff;text-decoration:underline">vilibrity.ru</a>. Пользовательская база пока формируется — и я не прячу это, а делаю частью истории.</p>
+      <p>Я прошёл весь путь запуска сам: <strong>придумал продукт, спроектировал экономику, собрал интерфейс и бэкенд, настроил сервер, платежи, поддержку и автоматизацию контента</strong>. Именно поэтому я знаю, где в реальных проектах возникают узкие места — не по Theory, а по эксплуатации собственного сервиса.</p>
+      <div class="status-facts">
+        <div class="status-fact"><b>Есть в продакшене</b><span>каталог, плеер, комнаты, игры, магазин, подписка, админка, бот поддержки</span></div>
+        <div class="status-fact"><b>Сделано в одиночку</b><span>роль product engineer: от идеи и дизайна до сервера и эксплуатации</span></div>
+        <div class="status-fact"><b>Открыто к задачам</b><span>готов применить этот опыт на вашем продукте — от MVP до сложной интеграции</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap reveal">
+    <span class="eyebrow">Стек</span>
+    <h2>Технологии</h2>
+    <div class="stack">
+      <div class="stack-col">
+        <h3>Frontend</h3>
+        <ul>
+          <li>React 19 · TypeScript</li>
+          <li>Vite 8 · React Router 7</li>
+          <li>hls.js · Framer Motion</li>
+          <li>lucide-react</li>
+        </ul>
+      </div>
+      <div class="stack-col">
+        <h3>Backend</h3>
+        <ul>
+          <li>FastAPI · Pydantic v2</li>
+          <li>SQLAlchemy 2 async · asyncpg</li>
+          <li>WebSockets · APScheduler</li>
+          <li>JWT · Web Push (VAPID)</li>
+        </ul>
+      </div>
+      <div class="stack-col">
+        <h3>Данные</h3>
+        <ul>
+          <li>PostgreSQL × 2</li>
+          <li>Идемпотентные SQL-миграции</li>
+          <li>Shikimori · Kodik</li>
+          <li>AniList · AnimeThemes</li>
+        </ul>
+      </div>
+      <div class="stack-col">
+        <h3>Инфраструктура</h3>
+        <ul>
+          <li>Docker Compose · Nginx</li>
+          <li>systemd · VPS</li>
+          <li>aiogram 3 · Platega</li>
+          <li>Playwright · ffmpeg</li>
+        </ul>
+      </div>
+    </div>
+    <p class="under-hood"><b>Под капотом для технических специалистов:</b> 198 HTTP/WebSocket-эндпоинтов, 104 таблицы PostgreSQL, 43+ миграции, 33 клиентских маршрута, ~53 000 строк кода. Подробности — в <a href="TECH_NOTES.md" style="color:var(--muted);text-decoration:underline">TECH_NOTES.md</a>.</p>
+  </div>
+</section>
+
+<section class="section" id="proof" style="padding-top:20px">
+  <div class="wrap reveal">
+    <span class="eyebrow">Что это доказывает</span>
+    <h2>Не «сколько я написал»,<br>а что я умею делать</h2>
+    <div class="proof">
+      <div class="proof-card">
+        <h3><em>01</em>Я довожу сложный продукт до конца</h3>
+        <p>Проект не остался на стадии прототипа: он спроектирован, запущен, обновляется и поддерживается в продакшене. Если нужно — сам настрою сервер, напишу бэкенд, соберу фронт и задеплою.</p>
+      </div>
+      <div class="proof-card">
+        <h3><em>02</em>Я закрываю весь стек</h3>
+        <p>Продукт, интерфейс, API, базы данных, контент-пайплайн, платежи, бот поддержки и сервер — в одних руках. Не придётся искать отдельных людей под каждый кусок задачи.</p>
+      </div>
+      <div class="proof-card">
+        <h3><em>03</em>Продукт устойчив к реальным сбоям</h3>
+        <p>Комната переживает обрыв связи, обновление схемы БД не роняет API, боты не кладут сервис, а неудачный деплой откатывается по понятному регламенту.</p>
+      </div>
+      <div class="proof-card">
+        <h3><em>04</em>Я думаю о продукте, а не только о коде</h3>
+        <p>Экономика наград, подписка, рефералы, пасхалки, ивенты, поддержка и промо-клипы — всё это части одного пользовательского пути, а не случайный набор фич.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services" style="padding-top:20px">
+  <div class="wrap reveal">
+    <span class="eyebrow">Что я могу сделать для вас</span>
+    <h2>Тот же подход —<br>к вашей задаче</h2>
+    <div class="services">
+      <div class="service">
+        <span class="icon">🚀</span>
+        <h3>Запустить MVP за 2–4 недели</h3>
+        <p>Соберу работающий продукт с нуля: ключевой сценарий, интерфейс, бэкенд, база и деплой — без лишнего раздувания.</p>
+      </div>
+      <div class="service">
+        <span class="icon">🧩</span>
+        <h3>Спроектировать архитектуру под нагрузку</h3>
+        <p>Разделю данные и сервисы, продумаю realtime, очереди, кэширование и точки масштабирования до того, как станет поздно.</p>
+      </div>
+      <div class="service">
+        <span class="icon">💳</span>
+        <h3>Настроить платежи и подписку</h3>
+        <p>Подключу оплату, чеки, тарифы, ежедневные награды, магазин и реферальную программу с идемпотентными начислениями.</p>
+      </div>
+      <div class="service">
+        <span class="icon">⚙️</span>
+        <h3>Сделать контент-пайплайн и автоматизацию</h3>
+        <p>Интеграции с внешними источниками, регулярный сбор данных, медиа-хранилище, лимиты и восстановление после сбоев.</p>
+      </div>
+      <div class="service">
+        <span class="icon">🖥️</span>
+        <h3>Поднять инфраструктуру на VPS</h3>
+        <p>Docker, Nginx, systemd, HTTPS, миграции, резервное копирование по регламенту и понятный runbook для обновлений.</p>
+      </div>
+      <div class="service">
+        <span class="icon">🤖</span>
+        <h3>Интеграции и боты</h3>
+        <p>Telegram-боты, уведомления, Web Push, поддержка в одном окне с админкой, генерация промо-контента.</p>
+      </div>
+    </div>
+    <div class="cta">
+      <div>
+        <h3>Есть задача, похожая на эту?</h3>
+        <p>Покажу продукт вживую, разберу вашу ситуацию и предложу план без обязательств.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="mailto:support@vilibrity.ru">Написать мне</a>
+        <a class="btn btn-ghost" href="https://vilibrity.ru" target="_blank" rel="noopener">Посмотреть продукт ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>Vilibrity — portfolio case study · 2026</span>
+    <span><a href="../../">← Все кейсы</a> · <a href="CASE_STUDY.md">CASE_STUDY.md</a> · <a href="TECH_NOTES.md">TECH_NOTES.md</a> · <a href="https://vilibrity.ru" target="_blank" rel="noopener">vilibrity.ru ↗</a></span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

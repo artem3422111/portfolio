@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портфолио — кейсы продуктов</title>
+<meta name="description" content="Портфолио-кейсы: продукты, которые я спроектировал, собрал и довёл до продакшена. Первый кейс — Vilibrity.">
+<style>
+  :root{
+    --bg:#08050f;
+    --surface:#130c24;
+    --card:rgba(255,255,255,.035);
+    --card-hover:rgba(255,255,255,.06);
+    --line:rgba(255,255,255,.09);
+    --accent:#a970ff;
+    --accent-2:#6be3ff;
+    --accent-3:#ff7ad9;
+    --text:#f5f0ff;
+    --muted:#a79ac4;
+    --dim:#7c7099;
+    --radius:22px;
+    --max:1120px;
+    --font:"Inter","Manrope","Segoe UI",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font);
+    background:
+      radial-gradient(1000px 650px at 80% -10%, rgba(169,112,255,.22), transparent 60%),
+      radial-gradient(800px 550px at -10% 25%, rgba(107,227,255,.08), transparent 55%),
+      var(--bg);
+    color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  ::selection{background:rgba(169,112,255,.45)}
+  .wrap{width:min(var(--max),calc(100% - 40px));margin:0 auto}
+
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(8,5,15,.72);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+  .brand img{width:30px;height:30px;border-radius:9px}
+  .nav-links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{
+    font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;
+    background:linear-gradient(120deg,var(--accent),#7c4dff);
+    box-shadow:0 8px 26px rgba(140,80,255,.35);
+    transition:transform .2s,box-shadow .2s;
+  }
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 12px 32px rgba(140,80,255,.5)}
+
+  .hero{padding:88px 0 40px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--accent)}
+  h1{font-size:clamp(40px,6.5vw,76px);line-height:1.02;letter-spacing:-.04em;font-weight:900;margin:18px 0 20px}
+  .accent-text{background:linear-gradient(100deg,var(--accent),var(--accent-3) 55%,var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:clamp(17px,1.7vw,20px);max-width:68ch}
+  .lead strong{color:var(--text);font-weight:600}
+
+  .section{padding:56px 0 96px}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:34px}
+  h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;font-weight:800}
+  .count{font-size:13px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+
+  .case{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:0;
+    border:1px solid var(--line);border-radius:26px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(169,112,255,.07),rgba(255,255,255,.02));
+    transition:border-color .3s,transform .3s;
+  }
+  .case:hover{border-color:rgba(169,112,255,.45);transform:translateY(-3px)}
+  .case-info{padding:38px;display:flex;flex-direction:column}
+  .case-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .pain{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    padding:6px 12px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(255,255,255,.03);color:var(--muted);
+  }
+  .pain.live{color:#7ef0b0;border-color:rgba(126,240,176,.3)}
+  .pain.live::before{content:"";width:6px;height:6px;border-radius:50%;background:#7ef0b0;box-shadow:0 0 10px #7ef0b0}
+  .case-info h3{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.03em;font-weight:900;margin-bottom:12px}
+  .case-info p{color:var(--muted);font-size:15.5px;max-width:54ch}
+  .case-points{list-style:none;display:grid;gap:10px;margin:24px 0 28px}
+  .case-points li{position:relative;padding-left:22px;color:var(--muted);font-size:14.5px}
+  .case-points li::before{content:"✓";position:absolute;left:0;top:0;color:var(--accent-2);font-weight:800;font-size:13px}
+  .case-points b{color:var(--text);font-weight:600}
+  .case-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:13px;
+    font-weight:700;font-size:14.5px;transition:transform .2s,background .2s,border-color .2s;
+  }
+  .btn-primary{background:linear-gradient(120deg,#a970ff,#7a45ff);box-shadow:0 12px 32px rgba(145,90,255,.35)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text)}
+  .btn-ghost:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2)}
+
+  .case-visual{position:relative;overflow:hidden;padding:34px 20px;display:flex;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 55% 40%,rgba(169,112,255,.22),transparent 65%)}
+  .case-visual .shot{
+    width:31%;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.15);
+    box-shadow:0 24px 60px rgba(0,0,0,.55);background:#0b0616;
+  }
+  .case-visual .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .case-visual .shot:nth-child(1){transform:rotate(-4deg) translateY(10px)}
+  .case-visual .shot:nth-child(2){width:36%;transform:translateY(-10px);z-index:2}
+  .case-visual .shot:nth-child(3){transform:rotate(4deg) translateY(10px)}
+
+  .placeholder{
+    margin-top:22px;padding:26px;border-radius:20px;border:1px dashed var(--line);
+    color:var(--dim);font-size:14px;text-align:center;
+  }
+
+  footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--dim);font-size:13.5px}
+  .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  .foot-in a{color:var(--muted)}
+  .foot-in a:hover{color:var(--text)}
+
+  @media (max-width:900px){
+    .case{grid-template-columns:1fr}
+    .case-visual{padding:28px 20px 20px;min-height:300px}
+    .nav-links{display:none}
+  }
+  @media (max-width:560px){
+    .hero{padding:60px 0 24px}
+    .case-info{padding:26px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="./"><img src="cases/vilibrity/assets/logo.webp" alt="">Портфолио</a>
+    <div class="nav-links">
+      <a href="#cases">Кейсы</a>
+      <a href="cases/vilibrity/">Vilibrity</a>
+      <a href="https://vilibrity.ru" target="_blank" rel="noopener">vilibrity.ru ↗</a>
+    </div>
+    <a class="nav-cta" href="https://github.com/artem3422111/portfolio" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Portfolio · case studies</span>
+    <h1>Продукты, которые<br>я довёл до <span class="accent-text">продакшена</span></h1>
+    <p class="lead">Здесь собраны кейсы проектов, где я закрывал полный цикл: <strong>продукт, интерфейс, бэкенд, данные, инфраструктуру и рост</strong>. Без «учебных» поделок — только то, что реально запущено и работает.</p>
+  </div>
+</header>
+
+<main class="section" id="cases">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Кейсы</h2>
+      <span class="count">1 проект</span>
+    </div>
+
+    <article class="case">
+      <div class="case-info">
+        <div class="case-badges">
+          <span class="pain live">В продакшене</span>
+          <span class="pain">Product Engineer · Solo</span>
+          <span class="pain">2026</span>
+        </div>
+        <h3>Vilibrity</h3>
+        <p>Аниме-платформа полного цикла: каталог и HLS-плеер, совместный просмотр в реальном времени, рекомендации, игры на опенингах, подписка, магазин косметики и Telegram-бот поддержки.</p>
+        <ul class="case-points">
+          <li><b>Спроектировал и запустил solo</b> — от идеи и экономики до продакшена на одном VPS.</li>
+          <li><b>WebSocket-комнаты</b>, которые переживают обрыв связи без потери позиции плеера.</li>
+          <li><b>Контент-пайплайн</b>: Shikimori → Kodik → AniList → AnimeThemes с контролем диска.</li>
+          <li><b>Полный стек:</b> React 19 + TypeScript, FastAPI, PostgreSQL, Docker, Nginx, Telegram-бот.</li>
+        </ul>
+        <div class="case-actions">
+          <a class="btn btn-primary" href="cases/vilibrity/">Смотреть кейс →</a>
+          <a class="btn btn-ghost" href="https://vilibrity.ru" target="_blank" rel="noopener">Открыть сайт ↗</a>
+        </div>
+      </div>
+      <div class="case-visual" aria-label="Скриншоты Vilibrity">
+        <div class="shot"><img src="cases/vilibrity/assets/rooms.webp" alt="Комнаты совместного просмотра"></div>
+        <div class="shot"><img src="cases/vilibrity/assets/home.webp" alt="Главная страница Vilibrity"></div>
+        <div class="shot"><img src="cases/vilibrity/assets/viliwave.webp" alt="Игра ViliWave"></div>
+      </div>
+    </article>
+
+    <div class="placeholder">Здесь появятся следующие кейсы — репозиторий пополняется.</div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>Портфолио · 2026</span>
+    <span><a href="https://github.com/artem3422111/portfolio" target="_blank" rel="noopener">GitHub ↗</a></span>
+  </div>
+</footer>
+</body>
+</html>
